@@ -22,6 +22,14 @@
   {{- $_ := merge $gateway.httpGateway (dict "options" (dict "httpConnectionManagerSettings" (dict "idleTimeout" $contextValues.httpConnectionManager.idleTimeout))) }}
 {{- end }}
 
+{{- if ($contextValues.httpConnectionManager).forwardClientCertDetails }}
+  {{- $_ := merge $gateway.httpGateway (dict "options" (dict "httpConnectionManagerSettings" (dict "forwardClientCertDetails" $contextValues.httpConnectionManager.forwardClientCertDetails))) }}
+{{- end }}
+
+{{- if ($contextValues.httpConnectionManager).setCurrentClientCertDetails }}
+  {{- $_ := merge $gateway.httpGateway (dict "options" (dict "httpConnectionManagerSettings" (dict "setCurrentClientCertDetails" $contextValues.httpConnectionManager.setCurrentClientCertDetails))) }}
+{{- end }}
+
 {{- if $contextValues.gatewayProxyExtensions }}
   {{- $_ := merge $gateway.httpGateway (dict "options" (dict "extensions" (dict "configs" $contextValues.gatewayProxyExtensions))) }}
 {{- end }}
