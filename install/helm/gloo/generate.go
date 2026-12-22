@@ -106,7 +106,7 @@ func generateChartYaml(version string) error {
 		return err
 	}
 
-	chart.Version = "1.22.9-OPENET-SNAPSHOT"
+	chart.Version = "1.22.8-OPENET-1-SNAPSHOT"
 
 	return writeYaml(&chart, chartOutput)
 }
